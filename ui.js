@@ -115,7 +115,7 @@ function draw(){
 }
 function progress(){
   const fin=state.age===G.last,p=G.price(state,'advance')
-  const pct=fin?100:Math.min(100,Math.floor(Math.min(...p.map((v,i)=>v?state.r[i]/v:1))*100))
+  const pct=fin||G.affordable(state,p)?100:Math.min(99,Math.floor(Math.min(...p.map((v,i)=>v?state.r[i]/v:1))*100))
   $('fill').style.width=pct+'%'
   text('pct',pct+'%');text('next',fin?'Galactic civilization':'Next: '+G.ages[state.age+1])
   if(fin){
@@ -137,7 +137,7 @@ function progress(){
   $('promote').disabled=wait>0||!writer||state.paused
 }
 function priceRow(p){
-  return p.map((v,i)=>v?sprite(goods[i],18)+'<span title="'+v.toLocaleString('en-US')+' '+G.resources[i]+'" class="'+(state.r[i]+1e-7<v?'short':'')+'">'+fmt(v)+'</span>':'').join('')
+  return p.map((v,i)=>v?'<span class="material">'+sprite(goods[i],18)+'<span title="'+v.toLocaleString('en-US')+' '+G.resources[i]+'" class="'+(state.r[i]+1e-7<v?'short':'')+'">'+fmt(v)+'</span></span>':'').join('')
 }
 function panel(){
   const s=state
@@ -148,7 +148,7 @@ function panel(){
       b.classList.toggle('chosen',tab===i);b.setAttribute('aria-pressed',String(tab===i))
     })
     if(tab===0){
-      html('content','<div class="sectionTitle"><h2>Production</h2><div class="seg">'+[1,10,100,0].map(n=>'<button data-batch="'+n+'" class="'+(n===batch?'chosen':'')+'">'+(n?'×'+n:'Max')+'</button>').join('')+'</div>'+
+      html('content','<div class="sectionTitle"><h2>Production</h2><div class="seg">'+[1,10,100,0].map(n=>'<button data-batch="'+n+'" class="'+(n===batch?'chosen':'')+'">'+(n?'×'+n :'Max')+'</button>').join('')+'</div></div>'+
         '<div class="grid">'+s.lv.slice(0,G.count(s)).map((l,i)=>'<article class="card">'+
           '<div class="portrait">'+sprite(art[i],46)+'</div><div class="details"><div class="cardTitle"><h3>'+G.paths[i][s.age]+'</h3><span class="level">Lv. '+l+'</span></div>'+
           '<div class="yield">+'+fmt(G.rates(s)[i])+' '+G.resources[i].toLowerCase()+'/s</div><div class="price" id="cost'+i+'"></div></div>'+
@@ -173,7 +173,7 @@ function panel(){
   document.querySelectorAll('[data-buy]').forEach(b=>{
     let id=b.dataset.buy,building=!isNaN(+id)
     if(building)id=+id
-    let q=building?Math.min(batch||150,G.maxBuy(s,id)):1
+    let q=building&&batch!==1?Math.min(batch||150,G.maxBuy(s,id)):1
     const capped=building&&s.lv[id]>=150
     let p=G.price(s,id,q||1)
     html('cost'+id,capped?'Max level':priceRow(p))
@@ -251,7 +251,7 @@ $('upload').onchange=async e=>{
   }catch{dialog('Could not import','<p>Choose a valid Beyond Kardashev save. Your current game has not changed.</p><button data-do="close">Close</button>')}
 }
 function changeState(s){
-  state=s;state.at=Date.now();tab=0;batch=1;protectedSave=false
+  state=s;state.at=Date.now();tab=0;batch=1;protectedSave=false;lastView=''
   $('modal').close();save();render()
 }
 function update(){
@@ -348,10 +348,10 @@ window.addEventListener('pagehide',()=>{
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 document.addEventListener('visibilitychange',()=>{
   if(!loaded)return
-  update();save();animate()
+  update();if(!document.hidden)render();save();animate()
 })
 window.addEventListener('blur',()=>{clearTimeout(frame);if(loaded){update();save()}})
 window.addEventListener('focus',()=>{if(loaded){update();animate()}})
 setInterval(()=>{if(!document.hidden)update()},1000)
-setInterval(()=>{if(loaded&&writer&&!document.hidden){update();save()}},10000)
+setInterval(()=>{if(loaded&&writer&&!document.hidden&&!state.paused){update();save()}},10000)
 boot()

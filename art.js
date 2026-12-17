@@ -28,7 +28,13 @@ const sprites={
   wheat:['    d       i','    du     ih','  d duc   ihh','  ud uc  ihg','   cudc  hg dd','  d uc   g dd','  cu c  h du','   cuc  hdu d',' h  c   dc du',' ih  c  cdu','  ih c  chh','   ghc chg','     cch','      c'],
   star:['      d','     dudu','     duuc',' dddduuudddd','  uuuuduuuc','   uuduucu','    uuuuc','   uuuuucc','   uuc ccc','  uc     cc']
 }
+const spriteCache=new Map()
 function sprite(id,size=32){
+  const key=id+'-'+size
+  if(!spriteCache.has(key))spriteCache.set(key,makeSprite(id,size))
+  return spriteCache.get(key)
+}
+function makeSprite(id,size){
   const a=sprites[id]||sprites.star,w=Math.max(...a.map(row=>row.length))
   let paths={}
   a.forEach((row,y)=>[...row].forEach((k,x)=>{

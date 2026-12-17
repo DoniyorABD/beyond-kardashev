@@ -154,3 +154,8 @@ dialog .between{gap:10px}
   .yield{font-size:12px}#sky{right:10px;top:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+.material{display:inline-flex;gap:5px;align-items:center}
+.price .material>span{margin:0}
+.stock strong,.stock .rate,.yield{overflow-wrap:anywhere}
+@media(max-width:530px){#age svg{max-width:113%}.seg button{padding:5px 6px}.card{gap:8px}}
+@media(max-width:370px){.stock{display:flex;flex-direction:column;align-items:center;gap:3px}.stock>.sprite{height:20px}#tools button{width:27px}h1 span svg{height:10px}.stack select{font-size:12px}#age svg{max-width:103%}}
