@@ -9,7 +9,7 @@ const sprites={
     '  ccuudduuc','  cuudeeuuc','  tuudeeuut','   tuuduut',' aa rtttr aa',' bcbbaaabbcb','  aabcccbba',' bcbbaaabccb',' aba     aba'],
   food:[
     '        aa','     h aahi','     ghahh','   sssarrss','  sddssssssr',' sdesstttssrr',' sdsttsssssrr',' sstsssssssrr',' ssssssssrrra',' rssssssrrrra','  rssssrrrra','  arrsrrrraa','   aaaraaaa'],
-  wood:[
+  timber:[
     '        bba','       ccdba','      ccddba','     ccbbbaa','    cbbbbaa','   ccbbaa  ba','  cccbaa  bcca',' bcddbaa bccba',' bcbdbaabccbaa',' acddbabccbaa','  abaacddcaa','      bcbda','      acdaa','       aaa'],
   stone:[
     '     yyzz','    yzzzzy','   xyyyyyyx','   yyyxyyxw','  yyyxxxxyww',' yzyxxxwxwww',' yyyxxwwwwwxw',' yxxxxwwwwxww',' xwwwwwwwwwww','   ww  wwww'],
@@ -29,7 +29,7 @@ const sprites={
   star:['      d','     dudu','     duuc',' dddduuudddd','  uuuuduuuc','   uuduucu','    uuuuc','   uuuuucc','   uuc ccc','  uc     cc']
 }
 function sprite(id,size=32){
-  const a=sprites[id],w=Math.max(...a.map(row=>row.length))
+  const a=sprites[id]||sprites.star,w=Math.max(...a.map(row=>row.length))
   let paths={}
   a.forEach((row,y)=>[...row].forEach((k,x)=>{
     if(colors[k])paths[k]=(paths[k]||'')+'M'+x+' '+y+'h1v1h-1Z'
@@ -84,3 +84,4 @@ function lettering(str){
   }
   return '<svg role="img" aria-label="'+str+'" viewBox="-4 0 '+(pen-1)+' 8" style="aspect-ratio:'+(pen-1)+'/8" fill="currentColor"><path d="'+path+'"/></svg>'
 }
+if(typeof module!=='undefined')module.exports={sprites,lettering,sprite}

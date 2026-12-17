@@ -100,3 +100,11 @@ test('old economy and copper + bronze convert into a playable new cycle',()=>{
   assert.equal(s.age,2);assert.equal(s.lp,7);assert.equal(s.r[4],56);assert.equal(s.lv[4],6)
   assert.deepEqual(G.restore(s),s)
 })
+test('all production sprites and era headings resolve',()=>{
+  const {sprites,sprite,lettering}=require('./art')
+  for(const id of [...G.resources.map(k=>k.toLowerCase()),'tent','axe','pick','book','wheat','star','flame']){
+    assert.ok(sprites[id],id)
+    assert.match(sprite(id),/<path/)
+  }
+  for(const age of G.ages)assert.match(lettering(age),/<path/)
+})
