@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10171c">
+<meta name="description" content="Lead a camp from the Stone Age to the Galactic Age in this idle civilization game. Your settlement keeps growing while you are away.">
+<title>Beyond Kardashev · Idle Civilization</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="world.js"></script>
+<script defer src="art.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="brand" aria-label="Beyond Kardashev"></h1>
+    <span id="saved" title="Progress is stored in this browser"></span>
+    <div id="tools"></div>
+  </header>
+  <section class="vista">
+    <canvas width="640" height="180" id="scene" aria-label="Your settlement above a mountain river"></canvas>
+    <div class="shading"></div>
+    <div class="ageInfo">
+      <div class="eyebrow" id="era"></div>
+      <h2 id="age"></h2>
+      <div class="progress"><i id="fill"></i></div>
+      <div class="between"><span id="next"></span><b id="pct"></b></div>
+    </div>
+    <button id="sky" aria-label="Toggle night lighting"></button>
+    <button id="gather" class="gold"></button>
+    <div id="floating" aria-live="off"></div>
+  </section>
+  <section id="stocks" aria-label="Resources"></section>
+  <div class="workspace">
+    <section class="panel">
+      <nav id="tabs" aria-label="Manage civilization"></nav>
+      <div id="content"></div>
+    </section>
+    <aside>
+      <section class="panel" id="goal"></section>
+      <section class="panel" id="journal"></section>
+    </aside>
+  </div>
+  <footer><span id="rating"></span><button id="timeline">Civilization timeline</button><span id="clock"></span></footer>
+</main>
+<dialog id="modal"><div class="between"><h2 id="dialogTitle"></h2><button id="close" title="Close" aria-label="Close"></button></div><div id="body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<input type="file" accept=".json,application/json" hidden id="upload">
+<noscript>Enable JavaScript to play Beyond Kardashev.</noscript>
+</body></html>
